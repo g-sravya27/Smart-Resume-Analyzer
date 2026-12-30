@@ -1,0 +1,20 @@
+services:
+  frontend:
+    build: ./frontend
+    container_name: frontend
+    ports:
+      - "5173:5173"
+
+  backend:
+    build: ./backend
+    container_name: backend
+    ports:
+      - "5000:5000"
+    environment:
+      NLP_SERVICE_URL: http://nlp-service:8000
+    depends_on:
+      - nlp-service
+
+  nlp-service:
+    build: ./nlp-service
+    container_name: nlp-service

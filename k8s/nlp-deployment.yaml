@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: nlp-deployment
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: nlp
+
+  template:
+    metadata:
+      labels:
+        app: nlp
+
+    spec:
+      containers:
+        - name: nlp
+          image: smart-resume-analyzer-nlp-service:latest
+          imagePullPolicy: Never
+
+          ports:
+            - containerPort: 8000
